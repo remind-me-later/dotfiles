@@ -9,10 +9,24 @@ My NixOS laptop as a flake. dwl (floating), fuzzel, foot, gruvbox, no bar.
 ```sh
 git clone --recurse-submodules git@github.com:remind-me-later/dotfiles.git
 sudo nixos-rebuild switch --flake ~/Source/dotfiles
-nix flake update   # then rebuild
 ```
 
 Log in on tty1 to start dwl. Wallpaper: `rice-wallpaper IMAGE`.
+
+## Updating
+
+```sh
+cd ~/Source/dotfiles
+nix flake update                         # bump nixpkgs + home-manager in flake.lock
+sudo nixos-rebuild switch --flake .      # build and switch (home-manager too)
+git commit -m "Update flake inputs" flake.lock && git push
+```
+
+- Preview first: `nixos-rebuild build --flake .` then
+  `nix store diff-closures /run/current-system ./result`
+- New kernel, firmware or systemd only take effect after a reboot.
+- Broken? `sudo nixos-rebuild switch --rollback`, or hold Space while booting
+  to pick an older generation. Undo the update: `git checkout flake.lock`.
 
 ## Keys
 
