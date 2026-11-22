@@ -20,6 +20,39 @@
     defaultEditor = true;
     viAlias = true;
     vimAlias = true;
+    initLua = ''
+      -- :find searches the whole tree under the cwd (:find foo<Tab>)
+      vim.opt.path:append("**")
+      -- netrw (:Ex, :Lex side panel): tree view, no help banner
+      vim.g.netrw_banner = 0
+      vim.g.netrw_liststyle = 3
+    '';
+    # LSP: servers come from each project's devShell (direnv), not from here;
+    # where one isn't on PATH nothing starts. Check with :checkhealth vim.lsp
+    # Keys: K hover, grn rename, gra actions, grr refs, ]d/[d diagnostics
+    plugins = with pkgs.vimPlugins; [
+      {
+        plugin = nvim-lspconfig; # only the server configs (lsp/*.lua)
+        type = "lua";
+        config = ''
+          vim.lsp.enable({ "clangd", "rust_analyzer" })
+          -- built-in completion, popping up as you type
+          vim.api.nvim_create_autocmd("LspAttach", {
+            callback = function(ev)
+              vim.lsp.completion.enable(true, ev.data.client_id, ev.buf, { autotrigger = true })
+            end,
+          })
+        '';
+      }
+      {
+        # runs `lake serve` from the project, plus the infoview and \to -> →
+        plugin = lean-nvim;
+        type = "lua";
+        config = ''
+          require("lean").setup({ mappings = true })
+        '';
+      }
+    ];
   };
 
   programs.firefox = {
