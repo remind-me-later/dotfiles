@@ -91,6 +91,7 @@
   environment.systemPackages = with pkgs; [
     man-pages
     man-pages-posix
+    lm_sensors
   ];
   # man's default order puts 3p before 2 (`man socket` gave socket(3p));
   # look in the Linux pages first, POSIX last.

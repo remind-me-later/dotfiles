@@ -20,7 +20,7 @@
     defaultEditor = true;
     viAlias = true;
     vimAlias = true;
-    extraLuaConfig = builtins.readFile ./nvim/init.lua;
+    initLua = builtins.readFile ./nvim/init.lua;
     # LSP: servers come from each project's devShell (direnv), not from here;
     # where one isn't on PATH nothing starts. Check with :checkhealth vim.lsp
     # Keys: K hover, grn rename, gra actions, grr refs, ]d/[d diagnostics
@@ -30,7 +30,9 @@
         type = "lua";
         config = ''
           vim.lsp.enable({ "clangd", "rust_analyzer" })
-          -- built-in completion, popping up as you type
+          -- built-in completion, popping up on trigger characters (. :: ->);
+          -- nothing is inserted until you pick an entry
+          vim.o.completeopt = "menu,menuone,noselect,popup"
           vim.api.nvim_create_autocmd("LspAttach", {
             callback = function(ev)
               vim.lsp.completion.enable(true, ev.data.client_id, ev.buf, { autotrigger = true })

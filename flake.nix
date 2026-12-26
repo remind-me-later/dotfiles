@@ -26,12 +26,13 @@
         ];
       };
 
-      # `nix develop` (or direnv): tools used by .githooks/pre-commit
+      # `nix develop` (or direnv): tools used by .githooks/pre-commit and update.sh
       devShells.${system}.default = pkgs.mkShell {
         packages = with pkgs; [
           shfmt
           shellcheck
           nixfmt
+          dix
         ];
         shellHook = ''
           git config core.hooksPath .githooks

@@ -4,7 +4,10 @@ vim.opt.path:append("**")
 vim.g.netrw_banner = 0
 vim.g.netrw_liststyle = 3
 
-vim.keymap.set('n', '<C-r>', '<Plug>NetrwRefresh', { silent = true })
+-- netrw refresh on \r, which leaves ctrl-l for switching windows
+vim.keymap.set('n', '<leader>r', '<Plug>NetrwRefresh', { silent = true })
+-- clear search highlighting
+vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
 -- switch between windows with ctrl
 vim.keymap.set('n', '<C-h>', '<C-w>h', { desc = 'Move to left window' })
 vim.keymap.set('n', '<C-j>', '<C-w>j', { desc = 'Move to lower window' })
